@@ -1,4 +1,4 @@
-import { useCallback, useState , useEffect} from 'react'
+import { useCallback, useState , useEffect, useRef} from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
@@ -9,6 +9,9 @@ function App() {
   const [num,setNum] = useState(false)
   const [char,setChar] = useState(false)
   const[password,setPassword] = useState("")
+
+  //useRef Hook
+  const passRef = useRef(null)
 
   const passwordGenerator =useCallback(()=>{
     let pass = ""
@@ -26,6 +29,12 @@ function App() {
 
   },[length,num,char,setPassword])
 
+
+  const copyPasswordToClipboard  = useCallback(()=>{
+    passRef.current?.select()
+    window.navigator.clipboard.writeText(password)
+  },[password])
+
   useEffect(() => {
   passwordGenerator();
 }, [length, num, char, passwordGenerator]);
@@ -41,10 +50,13 @@ function App() {
         type="text"
         value = {password}
         placeholder='password'
+        ref = {passRef}
         readOnly
         className="flex-1 bg-gray-200 text-orange-500 text-2xl px-4 py-2 rounded-l-lg outline-none"
       />
-      <button className="bg-blue-600 hover:bg-blue-700 text-white text-2xl px-6 rounded-r-lg">
+      <button className="bg-blue-600 hover:bg-blue-700 text-white text-2xl px-6 rounded-r-lg"
+      onClick = {copyPasswordToClipboard}
+      >
         Copy
       </button>
     </div>
